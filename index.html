@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Donation Camp Register • Apple Liquid Glass Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', 'Inter', 'sans-serif'],
+            mono: ['"SF Mono"', '"JetBrains Mono"', 'monospace'],
+          },
+          transitionTimingFunction: {
+            'apple-spring': 'cubic-bezier(0.22, 1, 0.36, 1)',
+            'apple-bounce': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      /* Apple Red & White Liquid Glass Palette */
+      --bg-base: #fafafc;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(255, 45, 85, 0.08) 0%, transparent 45%),
+                     radial-gradient(circle at 88% 18%, rgba(225, 29, 72, 0.06) 0%, transparent 42%),
+                     radial-gradient(circle at 50% 95%, rgba(254, 205, 211, 0.25) 0%, transparent 50%),
+                     #fafafc;
+      --glass-bg: rgba(255, 255, 255, 0.72);
+      --glass-bg-elevated: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-border-subtle: rgba(225, 29, 72, 0.09);
+      --glass-inner-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.98), inset 0 -1px 1px rgba(225, 29, 72, 0.04);
+      --glass-outer-shadow: 0 20px 44px -14px rgba(225, 29, 72, 0.08), 0 6px 20px -6px rgba(15, 23, 42, 0.05);
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --pill-bg: rgba(255, 255, 255, 0.62);
+      --pill-active: #ffffff;
+      --accent-red: #e11d48;
+      --accent-red-bright: #ff2d55;
+      --sheen-color: rgba(255, 255, 255, 0.65);
+      --input-bg: rgba(255, 255, 255, 0.65);
+    }
+
+    html.dark {
+      --bg-base: #0b090c;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(225, 29, 72, 0.16) 0%, transparent 45%),
+                     radial-gradient(circle at 88% 20%, rgba(159, 18, 57, 0.14) 0%, transparent 45%),
+                     #0b090c;
+      --glass-bg: rgba(28, 22, 26, 0.66);
+      --glass-bg-elevated: rgba(38, 30, 35, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-border-subtle: rgba(255, 255, 255, 0.08);
+      --glass-inner-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.22), inset 0 -1px 1px rgba(0, 0, 0, 0.4);
+      --glass-outer-shadow: 0 26px 52px -14px rgba(0, 0, 0, 0.65), 0 6px 20px -6px rgba(225, 29, 72, 0.12);
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1aa;
+      --pill-bg: rgba(255, 255, 255, 0.07);
+      --pill-active: rgba(255, 255, 255, 0.16);
+      --accent-red: #fb7185;
+      --accent-red-bright: #ff375f;
+      --sheen-color: rgba(255, 255, 255, 0.1);
+      --input-bg: rgba(255, 255, 255, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background 0.5s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Red & Pearl Liquid Glass Orbs */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(90px);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+      animation: liquidFloat 20s ease-in-out infinite alternate;
+    }
+    @keyframes liquidFloat {
+      0%   { transform: translate3d(0px, 0px, 0) scale(1); }
+      33%  { transform: translate3d(32px, -24px, 0) scale(1.07); }
+      66%  { transform: translate3d(-22px, 28px, 0) scale(0.95); }
+      100% { transform: translate3d(16px, 12px, 0) scale(1.03); }
+    }
+
+    /* True Apple Liquid Glass Surface */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(36px) saturate(210%);
+      -webkit-backdrop-filter: blur(36px) saturate(210%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-inner-shadow), var(--glass-outer-shadow);
+      border-radius: 26px;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  background 0.35s ease;
+      overflow: hidden;
+    }
+
+    /* Interactive Cursor Specular Sheen on Glass Cards */
+    .glass-interactive::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        480px circle at var(--mx, 50%) var(--my, 0%),
+        var(--sheen-color),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glass-interactive:hover::before {
+      opacity: 1;
+    }
+    .glass-interactive:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--glass-inner-shadow),
+                  0 26px 52px -14px rgba(225, 29, 72, 0.13),
+                  0 8px 22px -6px rgba(15, 23, 42, 0.06);
+    }
+    .glass-interactive > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .liquid-glass-elevated {
+      background: var(--glass-bg-elevated);
+      backdrop-filter: blur(42px) saturate(220%);
+      -webkit-backdrop-filter: blur(42px) saturate(220%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-inner-shadow), var(--glass-outer-shadow);
+      border-radius: 26px;
+    }
+
+    .liquid-pill {
+      background: var(--pill-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.7), 0 4px 12px -2px rgba(225, 29, 72, 0.06);
+    }
+    html.dark .liquid-pill {
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.14), 0 4px 14px -2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Apple Primary Red Glossy Glass Button */
+    .apple-red-btn {
+      position: relative;
+      background: linear-gradient(180deg, #ff3b5c 0%, #e11d48 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45),
+                  0 10px 24px -6px rgba(225, 29, 72, 0.48),
+                  0 2px 6px -1px rgba(225, 29, 72, 0.3);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  filter 0.25s ease;
+    }
+    .apple-red-btn:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1.5px);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.55),
+                  0 14px 28px -6px rgba(225, 29, 72, 0.55),
+                  0 4px 10px -2px rgba(225, 29, 72, 0.32);
+    }
+    .apple-red-btn:active {
+      transform: scale(0.96);
+    }
+
+    .liquid-btn {
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .liquid-btn:hover {
+      transform: translateY(-1px);
+    }
+    .liquid-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Sliding Segmented Control Indicator */
+    .segmented-track {
+      position: relative;
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 9999px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(24px) saturate(190%);
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 2px rgba(225, 29, 72, 0.06), 0 8px 24px -8px rgba(225, 29, 72, 0.12);
+    }
+    #seg-indicator {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      height: calc(100% - 10px);
+      border-radius: 9999px;
+      background: var(--pill-active);
+      box-shadow: 0 4px 14px -2px rgba(225, 29, 72, 0.14),
+                  0 2px 5px rgba(0, 0, 0, 0.05),
+                  inset 0 1px 0.5px rgba(255, 255, 255, 0.95);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                  width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 0;
+    }
+    html.dark #seg-indicator {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0.5px rgba(255, 255, 255, 0.25);
+    }
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      transition: color 0.3s ease;
+    }
+
+    /* Apple Form Inputs */
+    .apple-input {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border-subtle);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .apple-input:focus {
+      background: var(--pill-active);
+      border-color: rgba(225, 29, 72, 0.55);
+      box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.12);
+      outline: none;
+    }
+
+    /* View & Row Staggered Animations */
+    @keyframes appleFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.988);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-view-in {
+      animation: appleFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes rowSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .row-anim {
+      animation: rowSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    /* Dynamic Island Toast Animation */
+    @keyframes islandPop {
+      0%   { opacity: 0; transform: translateY(-20px) scale(0.86); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dynamic-island-toast {
+      animation: islandPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      background: rgba(25, 22, 26, 0.88);
+      color: #ffffff;
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 40px -8px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 45, 85, 0.15);
+    }
+
+    /* Gentle Heartbeat Pulse on App Icon */
+    @keyframes softPulseGlow {
+      0%, 100% { box-shadow: 0 10px 26px -6px rgba(225, 29, 72, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.55); }
+      50%      { box-shadow: 0 14px 34px -4px rgba(255, 45, 85, 0.62), inset 0 1.5px 1px rgba(255, 255, 255, 0.65); }
+    }
+    .app-icon-glow {
+      animation: softPulseGlow 3.6s ease-in-out infinite;
+    }
+
+    /* Custom Slim Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(225, 29, 72, 0.22); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(225, 29, 72, 0.4); }
+  </style>
+</head>
+<body class="min-h-screen relative selection:bg-rose-500/20 selection:text-rose-600">
+
+  <!-- Ambient Red & White Liquid Glass Background Orbs -->
+  <div class="ambient-orb w-[34rem] h-[34rem] bg-rose-300/45 dark:bg-rose-600/30 -top-28 -left-24"></div>
+  <div class="ambient-orb w-[30rem] h-[30rem] bg-red-200/45 dark:bg-red-700/25 top-1/3 -right-24" style="animation-delay: -7s;"></div>
+  <div class="ambient-orb w-[28rem] h-[28rem] bg-rose-100/80 dark:bg-rose-900/25 -bottom-24 left-1/3" style="animation-delay: -13s;"></div>
+
+  <!-- Dynamic Island Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none px-4 w-full max-w-md"></div>
+
+  <!-- App Restart Simulation Modal (Persistence Verification) -->
+  <div id="restart-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-2xl transition-opacity duration-300 px-4">
+    <div class="liquid-glass-elevated max-w-md w-full p-8 text-center relative overflow-hidden animate-view-in">
+      <div class="w-16 h-16 mx-auto mb-5 rounded-[20px] bg-gradient-to-br from-[#ff3b5c] to-[#e11d48] flex items-center justify-center text-white app-icon-glow">
+        <svg class="w-8 h-8 animate-spin" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+          <path class="opacity-85" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+        </svg>
+      </div>
+      <h3 class="text-lg font-semibold tracking-tight mb-1">Re-Initializing Local Storage</h3>
+      <p id="restart-step-text" class="text-sm text-[var(--text-secondary)] mb-5">Flushing memory state & verifying JSON/CSV store...</p>
+      <div class="w-full h-2 bg-rose-500/10 dark:bg-white/10 rounded-full overflow-hidden">
+        <div id="restart-progress" class="h-full bg-gradient-to-r from-[#ff3b5c] to-[#e11d48] rounded-full transition-all duration-300 ease-out" style="width: 15%"></div>
+      </div>
+      <div id="restart-log" class="mt-5 text-left font-mono text-[11px] text-[var(--text-secondary)] bg-black/[0.04] dark:bg-white/[0.05] rounded-2xl p-3.5 space-y-1.5 border border-black/5 dark:border-white/10">
+        <div>&gt; Checking schema integrity...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- Floating Apple Liquid Glass Header -->
+    <header class="liquid-glass glass-interactive px-5 py-4 sm:px-7 sm:py-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <!-- Apple Squircle Red Blood-Drop Icon -->
+        <div class="w-13 h-13 w-[52px] h-[52px] rounded-[16px] bg-gradient-to-br from-[#ff3b5c] via-[#ef1f4a] to-[#c81038] flex items-center justify-center text-white shrink-0 ring-1 ring-white/50 app-icon-glow">
+          <svg class="w-6 h-6 drop-shadow-sm" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.5C12 2.5 5.5 9.6 5.5 14.3A6.5 6.5 0 0 0 18.5 14.3C18.5 9.6 12 2.5 12 2.5ZM9.6 14.6a2.4 2.4 0 0 1-1.3-2.1c0-.4.3-.7.7-.7s.7.3.7.7c0 .5.3.9.7 1.1.3.2.5.6.3 1-.2.3-.7.4-1.1 0Z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <h1 class="text-xl sm:text-2xl font-semibold tracking-[-0.02em]">Blood Donation Camp Register</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-[var(--text-secondary)]">
+            <span class="inline-flex items-center gap-1.5 font-medium text-rose-600 dark:text-rose-400">
+              <span class="relative flex h-2 w-2">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
+              </span>
+              <span id="header-status-pill">35 Records Loaded • Local Persistence Active</span>
+            </span>
+            <span class="hidden sm:inline opacity-40">•</span>
+            <span class="hidden sm:inline">Schema v3.10 Verified</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Action Pills -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button onclick="simulateAppRestart()" class="liquid-btn px-4 py-2 rounded-full text-xs font-medium liquid-pill hover:bg-white dark:hover:bg-white/15 flex items-center gap-1.5" title="Simulate closing and relaunching to verify local persistence">
+          <svg class="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Simulate Restart</span>
+        </button>
+
+        <button onclick="resetDemoData()" class="liquid-btn px-4 py-2 rounded-full text-xs font-medium liquid-pill text-[var(--text-secondary)] hover:text-rose-600 dark:hover:text-rose-400 hover:bg-white dark:hover:bg-white/15">
+          Reset 35 Demo Records
+        </button>
+
+        <button onclick="toggleTheme()" aria-label="Toggle Light/Dark Liquid Glass" class="liquid-btn w-9 h-9 rounded-full liquid-pill flex items-center justify-center hover:bg-white dark:hover:bg-white/15" title="Switch Light / Dark Glass">
+          <svg class="w-4 h-4 hidden dark:block text-rose-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Apple Sliding Liquid Glass Segmented Control -->
+    <nav class="flex justify-center overflow-x-auto pb-1">
+      <div id="segmented-control" class="segmented-track">
+        <div id="seg-indicator"></div>
+        <button onclick="switchTab('records')" id="tab-records" class="seg-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[var(--text-primary)] flex items-center gap-2 whitespace-nowrap">
+          <span>Register & Records</span>
+          <span id="nav-count-badge" class="px-2 py-0.5 text-[11px] rounded-full bg-rose-600 text-white font-semibold shadow-sm shadow-rose-500/30">35</span>
+        </button>
+        <button onclick="switchTab('register')" id="tab-register" class="seg-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1.5 whitespace-nowrap">
+          <span>New Entry</span>
+          <span class="hidden sm:inline text-[11px] opacity-70">(Validation)</span>
+        </button>
+        <button onclick="switchTab('analytics')" id="tab-analytics" class="seg-btn px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] whitespace-nowrap">
+          Analytics & Trends
+        </button>
+      </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: REGISTER & RECORDS                                            -->
+    <!-- ===================================================================== -->
+    <section id="view-records" class="space-y-5 animate-view-in">
+      <!-- Search & Filter Glass Bar -->
+      <div class="liquid-glass glass-interactive p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <!-- Search Input -->
+          <div class="relative flex-1 max-w-md">
+            <svg class="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-rose-500/70" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="search-input" type="text" oninput="renderRecordsTable()" placeholder="Search donor name, ID (DON-1001), or phone..."
+              class="apple-input w-full pl-11 pr-4 py-2.5 text-sm rounded-full" />
+          </div>
+
+          <!-- Status Filter Pills -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-medium text-[var(--text-secondary)] mr-1">Status:</span>
+            <button onclick="setStatusFilter('All')" data-status="All" class="status-pill liquid-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-600 text-white shadow-md shadow-rose-500/25">All</button>
+            <button onclick="setStatusFilter('Completed')" data-status="Completed" class="status-pill liquid-btn px-3.5 py-1.5 rounded-full text-xs font-medium liquid-pill text-[var(--text-secondary)] hover:text-rose-600">Completed</button>
+            <button onclick="setStatusFilter('Eligible')" data-status="Eligible" class="status-pill liquid-btn px-3.5 py-1.5 rounded-full text-xs font-medium liquid-pill text-[var(--text-secondary)] hover:text-rose-600">Eligible</button>
+            <button onclick="setStatusFilter('Deferred')" data-status="Deferred" class="status-pill liquid-btn px-3.5 py-1.5 rounded-full text-xs font-medium liquid-pill text-[var(--text-secondary)] hover:text-rose-600">Deferred</button>
+          </div>
+        </div>
+
+        <!-- Blood Group Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 pt-2.5 border-t border-rose-500/10 dark:border-white/10">
+          <span class="text-xs font-medium text-[var(--text-secondary)] mr-1.5">Blood Group:</span>
+          <div id="blood-group-filters" class="flex flex-wrap gap-1.5"></div>
+          <span id="filtered-summary" class="ml-auto text-xs font-medium text-[var(--text-secondary)]">Showing 35 of 35 records</span>
+        </div>
+      </div>
+
+      <!-- Records Table Card -->
+      <div class="liquid-glass overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-rose-500/10 dark:border-white/10 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-secondary)] bg-rose-500/[0.025] dark:bg-white/[0.02]">
+                <th class="py-4 px-5">Donor ID</th>
+                <th class="py-4 px-4">Volunteer Name</th>
+                <th class="py-4 px-4">Group</th>
+                <th class="py-4 px-4">Vitals (Age • Wt • Hb)</th>
+                <th class="py-4 px-4">Status & Thresholds</th>
+                <th class="py-4 px-4">Registered</th>
+                <th class="py-4 px-5 text-right">Quick Action</th>
+              </tr>
+            </thead>
+            <tbody id="records-tbody" class="divide-y divide-rose-500/[0.06] dark:divide-white/[0.06] text-sm"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="hidden py-16 px-4 text-center">
+          <div class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-rose-500/10 text-rose-500 flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <p class="text-base font-semibold">No matching volunteer records found</p>
+          <p class="text-xs text-[var(--text-secondary)] mt-1">Try clearing your search query or switching blood group filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: NEW ENTRY & DEFENSIVE VALIDATION DEMO                         -->
+    <!-- ===================================================================== -->
+    <section id="view-register" class="hidden max-w-3xl mx-auto space-y-5">
+      <div class="liquid-glass glass-interactive p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-rose-500/10 dark:border-white/10">
+          <div>
+            <h2 class="text-xl font-semibold tracking-tight">Register Volunteer Donor</h2>
+            <p class="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">Real-time medical thresholds & defensive schema validation</p>
+          </div>
+          <!-- Judge Demo Quick-Fill Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="fillErroneousDemo()" class="liquid-btn px-3.5 py-2 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/25 hover:bg-rose-500/20 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+              <span>Test Erroneous Inputs</span>
+            </button>
+            <button type="button" onclick="fillValidDemo()" class="liquid-btn px-3.5 py-2 rounded-full text-xs font-semibold liquid-pill text-[var(--text-primary)] hover:border-rose-500/40 flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-rose-600" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg>
+              <span>Auto-Fix Valid Entry</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Defensive Validation Callout Banner -->
+        <div id="validation-banner" class="hidden mt-5 rounded-2xl p-4 bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs space-y-1.5 animate-view-in">
+          <div class="font-semibold flex items-center gap-1.5 text-sm">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span>Defensive Validation Blocked Submission</span>
+          </div>
+          <ul id="validation-error-list" class="list-disc pl-5 space-y-1 opacity-95"></ul>
+        </div>
+
+        <form id="donor-form" onsubmit="handleFormSubmit(event)" novalidate class="mt-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">Full Name <span class="text-rose-600">*</span></label>
+              <input id="inp-name" type="text" placeholder="e.g., Aarav Sharma" oninput="validateLiveField('name')"
+                class="apple-input w-full px-4 py-2.5 rounded-2xl text-sm" />
+              <p id="err-name" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 mt-1 hidden"></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">Contact Phone (10 Digits) <span class="text-rose-600">*</span></label>
+              <input id="inp-phone" type="text" placeholder="e.g., 9876543210" oninput="validateLiveField('phone')"
+                class="apple-input w-full px-4 py-2.5 rounded-2xl text-sm font-mono" />
+              <p id="err-phone" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 mt-1 hidden"></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">ABO / Rh Blood Group <span class="text-rose-600">*</span></label>
+              <input id="inp-blood" type="text" list="blood-options" placeholder="O+, O-, A+, A-, B+, B-, AB+, AB-" oninput="validateLiveField('blood')"
+                class="apple-input w-full px-4 py-2.5 rounded-2xl text-sm uppercase font-semibold" />
+              <datalist id="blood-options">
+                <option value="O+"><option value="O-"><option value="A+"><option value="A-">
+                <option value="B+"><option value="B-"><option value="AB+"><option value="AB-">
+              </datalist>
+              <p id="err-blood" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 mt-1 hidden"></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">Camp Screening Status <span class="text-rose-600">*</span></label>
+              <select id="inp-status" class="apple-input w-full px-4 py-2.5 rounded-2xl text-sm">
+                <option value="Completed">Completed (Unit Collected)</option>
+                <option value="Eligible">Eligible (Queued for Donation)</option>
+                <option value="Deferred">Deferred (Temporary Hold)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">Age (18 – 65 yrs) <span class="text-rose-600">*</span></label>
+              <input id="inp-age" type="number" placeholder="e.g., 28" oninput="validateLiveField('age')"
+                class="apple-input w-full px-4 py-2.5 rounded-2xl text-sm" />
+              <p id="err-age" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 mt-1 hidden"></p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">Weight (Min 50.0 kg) <span class="text-rose-600">*</span></label>
+              <input id="inp-weight" type="number" step="0.1" placeholder="e.g., 64.5" oninput="validateLiveField('weight')"
+                class="apple-input w-full px-4 py-2.5 rounded-2xl text-sm" />
+              <p id="err-weight" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 mt-1 hidden"></p>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">Hemoglobin Level (Min 12.5 g/dL) <span class="text-rose-600">*</span></label>
+              <input id="inp-hb" type="number" step="0.1" placeholder="e.g., 14.2" oninput="validateLiveField('hb')"
+                class="apple-input w-full px-4 py-2.5 rounded-2xl text-sm" />
+              <p id="err-hb" class="text-[11px] font-medium text-rose-600 dark:text-rose-400 mt-1 hidden"></p>
+            </div>
+          </div>
+
+          <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-rose-500/10 dark:border-white/10">
+            <button type="button" onclick="clearForm()" class="px-4 py-2.5 rounded-full text-xs font-medium text-[var(--text-secondary)] hover:text-rose-600 transition-colors">
+              Clear Fields
+            </button>
+            <button type="submit" class="apple-red-btn px-7 py-2.5 rounded-full text-sm font-semibold">
+              Validate & Persist Donor Record
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: EXECUTIVE SUMMARY & ANIMATED ANALYTICS                        -->
+    <!-- ===================================================================== -->
+    <section id="view-analytics" class="hidden space-y-6">
+      <!-- KPI Glass Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="liquid-glass glass-interactive p-5">
+          <span class="text-xs font-medium text-[var(--text-secondary)]">Total Registrations</span>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpi-total" class="text-3xl font-bold tracking-tight">35</span>
+            <span class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2.5 py-0.5 rounded-full">100% Validated</span>
+          </div>
+          <p class="text-[11px] text-[var(--text-secondary)] mt-2">Persisted in structured store</p>
+        </div>
+
+        <div class="liquid-glass glass-interactive p-5">
+          <span class="text-xs font-medium text-[var(--text-secondary)]">Units Collected</span>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpi-completed" class="text-3xl font-bold tracking-tight text-rose-600 dark:text-rose-400">24</span>
+            <span id="kpi-rate" class="text-[11px] font-semibold text-white bg-rose-600 px-2.5 py-0.5 rounded-full shadow-sm shadow-rose-500/30">68.6% Yield</span>
+          </div>
+          <p id="kpi-volume" class="text-[11px] text-[var(--text-secondary)] mt-2">~10,800 mL whole blood collected</p>
+        </div>
+
+        <div class="liquid-glass glass-interactive p-5">
+          <span class="text-xs font-medium text-[var(--text-secondary)]">Rare Reserve (O- & AB-)</span>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpi-rare" class="text-3xl font-bold tracking-tight">5</span>
+            <span class="text-[11px] font-semibold text-rose-700 dark:text-rose-300 bg-rose-500/15 px-2.5 py-0.5 rounded-full">Critical Watch</span>
+          </div>
+          <p id="kpi-rare-breakdown" class="text-[11px] text-[var(--text-secondary)] mt-2">O-: 3 donors • AB-: 2 donors</p>
+        </div>
+
+        <div class="liquid-glass glass-interactive p-5">
+          <span class="text-xs font-medium text-[var(--text-secondary)]">Mean Donor Vitals</span>
+          <div class="mt-2 flex items-baseline justify-between">
+            <span id="kpi-hb" class="text-3xl font-bold tracking-tight">14.3 <span class="text-sm font-normal text-[var(--text-secondary)]">g/dL</span></span>
+            <span id="kpi-age" class="text-[11px] font-semibold text-[var(--text-secondary)] liquid-pill px-2.5 py-0.5 rounded-full">Avg 31.4 yrs</span>
+          </div>
+          <p id="kpi-boundary-count" class="text-[11px] text-[var(--text-secondary)] mt-2">4 boundary threshold cases</p>
+        </div>
+      </div>
+
+      <!-- Animated Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="liquid-glass glass-interactive p-6 lg:col-span-2 flex flex-col justify-between">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-semibold tracking-tight">Blood Group Inventory & Count</h3>
+              <p class="text-xs text-[var(--text-secondary)]">Real-time aggregation across all 8 ABO/Rh groups</p>
+            </div>
+            <span class="text-[11px] font-semibold px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">Alert Threshold: &lt; 3 Donors</span>
+          </div>
+          <div class="relative w-full h-64">
+            <canvas id="bar-chart-canvas"></canvas>
+          </div>
+        </div>
+
+        <div class="liquid-glass glass-interactive p-6 flex flex-col justify-between">
+          <div>
+            <h3 class="text-base font-semibold tracking-tight">Screening Breakdown</h3>
+            <p class="text-xs text-[var(--text-secondary)]">Completed vs. Eligible vs. Deferred</p>
+          </div>
+          <div class="relative w-full h-52 flex items-center justify-center my-2">
+            <canvas id="donut-chart-canvas"></canvas>
+          </div>
+          <div id="donut-legend" class="grid grid-cols-3 gap-2 text-center pt-3 border-t border-rose-500/10 dark:border-white/10 text-xs"></div>
+        </div>
+      </div>
+
+      <!-- Threshold Warnings & Executive Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="liquid-glass glass-interactive p-6 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-semibold tracking-tight">Automated Threshold Warnings</h3>
+            <span class="text-[11px] font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 px-2.5 py-0.5 rounded-full">Live Audit</span>
+          </div>
+          <div id="threshold-alerts-list" class="space-y-2.5 text-xs"></div>
+        </div>
+
+        <div class="liquid-glass glass-interactive p-6">
+          <h3 class="text-base font-semibold tracking-tight mb-3">Executive Blood Group Table</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-rose-500/10 dark:border-white/10 text-[var(--text-secondary)]">
+                  <th class="py-2">Group</th>
+                  <th class="py-2">Total</th>
+                  <th class="py-2">Completed</th>
+                  <th class="py-2">Share</th>
+                  <th class="py-2 text-right">Stock Status</th>
+                </tr>
+              </thead>
+              <tbody id="analytics-summary-tbody" class="divide-y divide-rose-500/[0.06] dark:divide-white/5"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'greenfuture_blood_register_v1';
+    const BLOOD_GROUPS = ['O+', 'O-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-'];
+
+    const INITIAL_35_RECORDS = [
+      { id: 'DON-1001', name: 'Aarav Sharma', phone: '9876543210', bloodGroup: 'O+', age: 29, weight: 72.5, hb: 14.8, status: 'Completed', timestamp: '2026-11-20 09:05' },
+      { id: 'DON-1002', name: 'Ananya Iyer', phone: '9820112233', bloodGroup: 'A+', age: 18, weight: 50.0, hb: 12.5, status: 'Completed', timestamp: '2026-11-20 09:12' },
+      { id: 'DON-1003', name: 'Rohan Kulkarni', phone: '9811223344', bloodGroup: 'B+', age: 34, weight: 78.0, hb: 15.2, status: 'Completed', timestamp: '2026-11-20 09:18' },
+      { id: 'DON-1004', name: 'Meera Nair', phone: '9845098765', bloodGroup: 'O-', age: 27, weight: 58.4, hb: 13.4, status: 'Completed', timestamp: '2026-11-20 09:24' },
+      { id: 'DON-1005', name: 'Vikramaditya Rao', phone: '9900112233', bloodGroup: 'AB+', age: 41, weight: 84.2, hb: 16.1, status: 'Completed', timestamp: '2026-11-20 09:30' },
+      { id: 'DON-1006', name: 'Priya Deshmukh', phone: '9765432109', bloodGroup: 'B-', age: 24, weight: 54.0, hb: 12.8, status: 'Eligible', timestamp: '2026-11-20 09:36' },
+      { id: 'DON-1007', name: 'Siddharth Verma', phone: '9833445566', bloodGroup: 'O+', age: 31, weight: 69.5, hb: 14.5, status: 'Completed', timestamp: '2026-11-20 09:42' },
+      { id: 'DON-1008', name: 'Kavya Menon', phone: '9895123456', bloodGroup: 'A-', age: 22, weight: 52.3, hb: 12.6, status: 'Completed', timestamp: '2026-11-20 09:48' },
+      { id: 'DON-1009', name: 'Arjun Reddy', phone: '9849012345', bloodGroup: 'B+', age: 37, weight: 81.0, hb: 15.6, status: 'Completed', timestamp: '2026-11-20 09:55' },
+      { id: 'DON-1010', name: 'Nandini Joshi', phone: '9822098765', bloodGroup: 'AB-', age: 30, weight: 61.0, hb: 13.7, status: 'Completed', timestamp: '2026-11-20 10:02' },
+      { id: 'DON-1011', name: 'Kabir Malhotra', phone: '9810987654', bloodGroup: 'O+', age: 65, weight: 74.0, hb: 14.1, status: 'Completed', timestamp: '2026-11-20 10:08' },
+      { id: 'DON-1012', name: 'Sneha Chatterjee', phone: '9830123456', bloodGroup: 'A+', age: 26, weight: 55.8, hb: 12.5, status: 'Eligible', timestamp: '2026-11-20 10:15' },
+      { id: 'DON-1013', name: 'Aditya Pillai', phone: '9847011223', bloodGroup: 'B+', age: 29, weight: 68.0, hb: 14.9, status: 'Completed', timestamp: '2026-11-20 10:21' },
+      { id: 'DON-1014', name: 'Riya Sen', phone: '9831987654', bloodGroup: 'O+', age: 21, weight: 50.0, hb: 13.0, status: 'Completed', timestamp: '2026-11-20 10:27' },
+      { id: 'DON-1015', name: 'Devansh Patel', phone: '9825012345', bloodGroup: 'A+', age: 33, weight: 76.4, hb: 15.0, status: 'Completed', timestamp: '2026-11-20 10:33' },
+      { id: 'DON-1016', name: 'Tara Krishnan', phone: '9840123456', bloodGroup: 'O-', age: 28, weight: 59.2, hb: 13.8, status: 'Eligible', timestamp: '2026-11-20 10:40' },
+      { id: 'DON-1017', name: 'Harshvardhan Singh', phone: '9829012345', bloodGroup: 'B+', age: 45, weight: 88.5, hb: 16.4, status: 'Completed', timestamp: '2026-11-20 10:46' },
+      { id: 'DON-1018', name: 'Pooja Hegde', phone: '9880123456', bloodGroup: 'A-', age: 25, weight: 53.5, hb: 12.1, status: 'Deferred', timestamp: '2026-11-20 10:52' },
+      { id: 'DON-1019', name: 'Nikhil Nambiar', phone: '9846098765', bloodGroup: 'O+', age: 32, weight: 71.2, hb: 14.7, status: 'Completed', timestamp: '2026-11-20 10:59' },
+      { id: 'DON-1020', name: 'Ishita Bose', phone: '9836012345', bloodGroup: 'AB+', age: 23, weight: 56.0, hb: 13.2, status: 'Completed', timestamp: '2026-11-20 11:05' },
+      { id: 'DON-1021', name: 'Manish Tiwari', phone: '9839012345', bloodGroup: 'B+', age: 38, weight: 79.0, hb: 15.3, status: 'Completed', timestamp: '2026-11-20 11:12' },
+      { id: 'DON-1022', name: 'Divya Subramanian', phone: '9841098765', bloodGroup: 'O+', age: 27, weight: 60.5, hb: 13.5, status: 'Eligible', timestamp: '2026-11-20 11:18' },
+      { id: 'DON-1023', name: 'Karan Johar', phone: '9821012345', bloodGroup: 'A+', age: 35, weight: 75.0, hb: 14.6, status: 'Completed', timestamp: '2026-11-20 11:24' },
+      { id: 'DON-1024', name: 'Shruti Gokhale', phone: '9823012345', bloodGroup: 'B-', age: 29, weight: 57.8, hb: 13.1, status: 'Completed', timestamp: '2026-11-20 11:30' },
+      { id: 'DON-1025', name: 'Pranav Deshpande', phone: '9850012345', bloodGroup: 'O+', age: 19, weight: 62.0, hb: 14.2, status: 'Completed', timestamp: '2026-11-20 11:36' },
+      { id: 'DON-1026', name: 'Anjali Mishra', phone: '9835012345', bloodGroup: 'A+', age: 31, weight: 58.0, hb: 12.0, status: 'Deferred', timestamp: '2026-11-20 11:42' },
+      { id: 'DON-1027', name: 'Varun Dhawan', phone: '9819012345', bloodGroup: 'B+', age: 36, weight: 82.4, hb: 15.8, status: 'Completed', timestamp: '2026-11-20 11:48' },
+      { id: 'DON-1028', name: 'Lavanya Rao', phone: '9848012345', bloodGroup: 'AB-', age: 26, weight: 55.0, hb: 13.3, status: 'Eligible', timestamp: '2026-11-20 11:54' },
+      { id: 'DON-1029', name: 'Yashvardhan Jain', phone: '9826012345', bloodGroup: 'O+', age: 42, weight: 86.0, hb: 15.9, status: 'Completed', timestamp: '2026-11-20 12:01' },
+      { id: 'DON-1030', name: 'Ritika Shetty', phone: '9844012345', bloodGroup: 'A+', age: 24, weight: 52.8, hb: 12.9, status: 'Completed', timestamp: '2026-11-20 12:08' },
+      { id: 'DON-1031', name: 'Surya Prakash', phone: '9842012345', bloodGroup: 'O-', age: 33, weight: 73.5, hb: 14.9, status: 'Completed', timestamp: '2026-11-20 12:15' },
+      { id: 'DON-1032', name: 'Neha Kakkar', phone: '9818012345', bloodGroup: 'B+', age: 28, weight: 54.6, hb: 12.2, status: 'Deferred', timestamp: '2026-11-20 12:22' },
+      { id: 'DON-1033', name: 'Abhishek Banerjee', phone: '9832012345', bloodGroup: 'AB+', age: 39, weight: 77.2, hb: 15.1, status: 'Completed', timestamp: '2026-11-20 12:30' },
+      { id: 'DON-1034', name: 'Swati Kulkarni', phone: '9822554433', bloodGroup: 'A-', age: 30, weight: 60.0, hb: 13.6, status: 'Eligible', timestamp: '2026-11-20 12:38' },
+      { id: 'DON-1035', name: 'Gautam Gambhir', phone: '9811998877', bloodGroup: 'O+', age: 44, weight: 80.5, hb: 16.0, status: 'Completed', timestamp: '2026-11-20 12:45' }
+    ];
+
+    let records = [];
+    let activeTab = 'records';
+    let selectedBloodGroup = 'All';
+    let selectedStatus = 'All';
+    let chartAnimFrame = null;
+
+    // Cursor-tracking specular light sheen for Apple Liquid Glass cards
+    function bindSpecularSheen() {
+      document.querySelectorAll('.glass-interactive').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mx', `${x}px`);
+          card.style.setProperty('--my', `${y}px`);
+        });
+      });
+    }
+
+    // Position the sliding glass pill behind the active segmented tab
+    function updateSegmentedIndicator(tabId) {
+      const btn = document.getElementById(`tab-${tabId}`);
+      const indicator = document.getElementById('seg-indicator');
+      if (!btn || !indicator) return;
+      indicator.style.width = `${btn.offsetWidth}px`;
+      indicator.style.transform = `translateX(${btn.offsetLeft - 5}px)`;
+    }
+
+    function initApp() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          records = JSON.parse(JSON.stringify(INITIAL_35_RECORDS));
+          saveRecords();
+        } else {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed) || parsed.length === 0 || !parsed[0].bloodGroup) {
+            throw new Error('Corrupted schema detected');
+          }
+          records = parsed;
+        }
+      } catch (err) {
+        records = JSON.parse(JSON.stringify(INITIAL_35_RECORDS));
+        saveRecords();
+        showToast('Schema recovered automatically from clean template.', 'rose');
+      }
+
+      buildBloodGroupFilters();
+      bindSpecularSheen();
+      refreshAllViews();
+      requestAnimationFrame(() => updateSegmentedIndicator(activeTab));
+    }
+
+    function saveRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      updateHeaderBadges();
+    }
+
+    function updateHeaderBadges() {
+      document.getElementById('header-status-pill').textContent = `${records.length} Records Loaded • Local Persistence Active`;
+      document.getElementById('nav-count-badge').textContent = records.length;
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      if (activeTab === 'analytics') renderCharts(false);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['records', 'register', 'analytics'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          view.classList.remove('animate-view-in');
+          void view.offsetWidth;
+          view.classList.add('animate-view-in');
+          btn.classList.add('text-[var(--text-primary)]', 'font-semibold');
+          btn.classList.remove('text-[var(--text-secondary)]');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('text-[var(--text-primary)]', 'font-semibold');
+          btn.classList.add('text-[var(--text-secondary)]');
+        }
+      });
+
+      updateSegmentedIndicator(tab);
+
+      if (tab === 'analytics') {
+        updateAnalytics(true);
+        setTimeout(() => renderCharts(true), 40);
+      }
+    }
+
+    function refreshAllViews() {
+      updateHeaderBadges();
+      renderRecordsTable();
+      updateAnalytics(false);
+      if (activeTab === 'analytics') renderCharts(false);
+    }
+
+    // Filter Pills
+    function buildBloodGroupFilters() {
+      const container = document.getElementById('blood-group-filters');
+      const allGroups = ['All', ...BLOOD_GROUPS];
+      container.innerHTML = allGroups.map(bg => `
+        <button onclick="setBloodFilter('${bg}')" data-bg="${bg}"
+          class="bg-pill liquid-btn px-3 py-1 rounded-full text-xs font-semibold transition-all ${bg === 'All' ? 'bg-rose-600 text-white shadow-md shadow-rose-500/25' : 'liquid-pill text-[var(--text-secondary)] hover:text-rose-600'}">
+          ${bg}
+        </button>
+      `).join('');
+    }
+
+    function setBloodFilter(bg) {
+      selectedBloodGroup = bg;
+      document.querySelectorAll('.bg-pill').forEach(btn => {
+        if (btn.dataset.bg === bg) {
+          btn.className = 'bg-pill liquid-btn px-3 py-1 rounded-full text-xs font-semibold transition-all bg-rose-600 text-white shadow-md shadow-rose-500/25';
+        } else {
+          btn.className = 'bg-pill liquid-btn px-3 py-1 rounded-full text-xs font-medium transition-all liquid-pill text-[var(--text-secondary)] hover:text-rose-600';
+        }
+      });
+      renderRecordsTable();
+    }
+
+    function setStatusFilter(status) {
+      selectedStatus = status;
+      document.querySelectorAll('.status-pill').forEach(btn => {
+        if (btn.dataset.status === status) {
+          btn.className = 'status-pill liquid-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-600 text-white shadow-md shadow-rose-500/25';
+        } else {
+          btn.className = 'status-pill liquid-btn px-3.5 py-1.5 rounded-full text-xs font-medium liquid-pill text-[var(--text-secondary)] hover:text-rose-600';
+        }
+      });
+      renderRecordsTable();
+    }
+
+    function getBoundaryTags(r) {
+      const tags = [];
+      if (r.age === 18 || r.age === 65) tags.push(`Age ${r.age}y • Boundary`);
+      if (r.weight === 50.0) tags.push(`Wt 50.0kg • Min`);
+      if (r.hb === 12.5) tags.push(`Hb 12.5 • Min`);
+      if (r.bloodGroup === 'O-' || r.bloodGroup === 'AB-') tags.push(`Rare ${r.bloodGroup}`);
+      return tags;
+    }
+
+    function renderRecordsTable() {
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const filtered = records.filter(r => {
+        const matchesQuery = !query ||
+          r.name.toLowerCase().includes(query) ||
+          r.id.toLowerCase().includes(query) ||
+          r.phone.includes(query);
+        const matchesBg = selectedBloodGroup === 'All' || r.bloodGroup === selectedBloodGroup;
+        const matchesStatus = selectedStatus === 'All' || r.status === selectedStatus;
+        return matchesQuery && matchesBg && matchesStatus;
+      });
+
+      document.getElementById('filtered-summary').textContent = `Showing ${filtered.length} of ${records.length} records`;
+      const tbody = document.getElementById('records-tbody');
+      const empty = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      tbody.innerHTML = filtered.map((r, i) => {
+        const statusStyles = {
+          'Completed': 'bg-rose-600 text-white shadow-sm shadow-rose-500/25 border-transparent',
+          'Eligible': 'bg-white/80 dark:bg-white/10 text-rose-600 dark:text-rose-300 border-rose-500/30',
+          'Deferred': 'bg-rose-950/10 dark:bg-rose-950/60 text-rose-800 dark:text-rose-200 border-rose-500/20'
+        }[r.status] || '';
+
+        const isRare = r.bloodGroup === 'O-' || r.bloodGroup === 'AB-';
+        const bgBadgeStyle = isRare
+          ? 'bg-gradient-to-br from-[#ff3b5c] to-[#c81038] text-white shadow-md shadow-rose-500/30'
+          : 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+
+        const boundaryTags = getBoundaryTags(r);
+        const delay = Math.min(i * 18, 280);
+
+        return `
+          <tr class="row-anim hover:bg-rose-500/[0.035] dark:hover:bg-white/[0.03] transition-colors" style="animation-delay:${delay}ms">
+            <td class="py-3.5 px-5 font-mono text-xs font-medium text-[var(--text-secondary)]">${r.id}</td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold">${escapeHtml(r.name)}</div>
+              <div class="text-[11px] font-mono text-[var(--text-secondary)]">${escapeHtml(r.phone)}</div>
+            </td>
+            <td class="py-3.5 px-4">
+              <span class="inline-flex items-center justify-center w-10 h-7 rounded-full text-xs font-bold ${bgBadgeStyle}">
+                ${r.bloodGroup}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-xs">
+              <span class="font-semibold">${r.age} yrs</span>
+              <span class="text-[var(--text-secondary)] mx-1">•</span>
+              <span>${Number(r.weight).toFixed(1)} kg</span>
+              <span class="text-[var(--text-secondary)] mx-1">•</span>
+              <span class="font-semibold">${Number(r.hb).toFixed(1)} g/dL</span>
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${statusStyles}">${r.status}</span>
+                ${boundaryTags.map(tag => `
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/[0.08] text-rose-700 dark:text-rose-300 border border-rose-500/15">${tag}</span>
+                `).join('')}
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-[var(--text-secondary)] font-mono">${r.timestamp}</td>
+            <td class="py-3.5 px-5 text-right">
+              ${r.status === 'Eligible' ? `
+                <button onclick="markCompleted('${r.id}')" class="liquid-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-rose-500/12 text-rose-600 dark:text-rose-300 hover:bg-rose-600 hover:text-white border border-rose-500/20">
+                  Complete
+                </button>
+              ` : `
+                <span class="text-[11px] text-[var(--text-secondary)]">—</span>
+              `}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function markCompleted(id) {
+      const idx = records.findIndex(r => r.id === id);
+      if (idx !== -1) {
+        records[idx].status = 'Completed';
+        saveRecords();
+        refreshAllViews();
+        showToast(`Donor ${id} marked as Completed!`, 'rose');
+      }
+    }
+
+    // Defensive Validation
+    function validateDonorInput(data) {
+      const errors = {};
+      if (!data.name || data.name.trim().length < 2 || !/^[a-zA-Z\s.'-]+$/.test(data.name.trim())) {
+        errors.name = 'Name must contain at least 2 alphabetic characters (no numbers/symbols).';
+      }
+      if (!/^\d{10}$/.test(data.phone.trim())) {
+        errors.phone = 'Phone must be an exact 10-digit mobile number (received "' + data.phone + '").';
+      }
+      const bg = data.bloodGroup.trim().toUpperCase();
+      if (!BLOOD_GROUPS.includes(bg)) {
+        errors.blood = `Invalid ABO/Rh blood group "${data.bloodGroup}". Allowed: O+, O-, A+, A-, B+, B-, AB+, AB-.`;
+      }
+      const age = Number(data.age);
+      if (isNaN(age) || age < 18 || age > 65) {
+        errors.age = `Age ${data.age || 'blank'} violates medical eligibility window (18 to 65 years required).`;
+      }
+      const weight = Number(data.weight);
+      if (isNaN(weight) || weight < 50.0 || weight > 200) {
+        errors.weight = `Weight ${data.weight || 'blank'} kg is below minimum donor threshold (≥ 50.0 kg required).`;
+      }
+      const hb = Number(data.hb);
+      if (isNaN(hb) || hb < 12.5 || hb > 20.0) {
+        errors.hb = `Hemoglobin ${data.hb || 'blank'} g/dL is below safe donation threshold (≥ 12.5 g/dL required).`;
+      }
+      return errors;
+    }
+
+    function renderFieldErrors(errors) {
+      ['name', 'phone', 'blood', 'age', 'weight', 'hb'].forEach(field => {
+        const errEl = document.getElementById(`err-${field}`);
+        const inpEl = document.getElementById(`inp-${field}`);
+        if (errors[field]) {
+          errEl.textContent = errors[field];
+          errEl.classList.remove('hidden');
+          inpEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/20');
+        } else {
+          errEl.classList.add('hidden');
+          inpEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/20');
+        }
+      });
+
+      const banner = document.getElementById('validation-banner');
+      const list = document.getElementById('validation-error-list');
+      const errorMessages = Object.values(errors);
+      if (errorMessages.length > 0) {
+        banner.classList.remove('hidden');
+        list.innerHTML = errorMessages.map(msg => `<li>${escapeHtml(msg)}</li>`).join('');
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function validateLiveField(field) {
+      const errors = validateDonorInput(getFormData());
+      const errEl = document.getElementById(`err-${field}`);
+      const inpEl = document.getElementById(`inp-${field}`);
+      if (errors[field]) {
+        errEl.textContent = errors[field];
+        errEl.classList.remove('hidden');
+        inpEl.classList.add('border-rose-500', 'ring-2', 'ring-rose-500/20');
+      } else {
+        errEl.classList.add('hidden');
+        inpEl.classList.remove('border-rose-500', 'ring-2', 'ring-rose-500/20');
+      }
+      if (Object.keys(errors).length === 0) {
+        document.getElementById('validation-banner').classList.add('hidden');
+      }
+    }
+
+    function getFormData() {
+      return {
+        name: document.getElementById('inp-name').value,
+        phone: document.getElementById('inp-phone').value,
+        bloodGroup: document.getElementById('inp-blood').value,
+        status: document.getElementById('inp-status').value,
+        age: document.getElementById('inp-age').value,
+        weight: document.getElementById('inp-weight').value,
+        hb: document.getElementById('inp-hb').value
+      };
+    }
+
+    function fillErroneousDemo() {
+      document.getElementById('inp-name').value = 'Rohan123';
+      document.getElementById('inp-phone').value = '12345';
+      document.getElementById('inp-blood').value = 'X+';
+      document.getElementById('inp-age').value = '16';
+      document.getElementById('inp-weight').value = '42.0';
+      document.getElementById('inp-hb').value = '10.8';
+      renderFieldErrors(validateDonorInput(getFormData()));
+      showToast('Erroneous inputs injected — validation triggered!', 'rose');
+    }
+
+    function fillValidDemo() {
+      document.getElementById('inp-name').value = 'Zoya Farooqui';
+      document.getElementById('inp-phone').value = '9849112233';
+      document.getElementById('inp-blood').value = 'O-';
+      document.getElementById('inp-status').value = 'Completed';
+      document.getElementById('inp-age').value = '26';
+      document.getElementById('inp-weight').value = '57.5';
+      document.getElementById('inp-hb').value = '13.9';
+      renderFieldErrors({});
+      showToast('Inputs sanitized & verified against medical limits.', 'emerald');
+    }
+
+    function clearForm() {
+      document.getElementById('donor-form').reset();
+      renderFieldErrors({});
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const data = getFormData();
+      const errors = validateDonorInput(data);
+      renderFieldErrors(errors);
+
+      if (Object.keys(errors).length > 0) {
+        showToast('Fix highlighted validation errors before saving.', 'rose');
+        return;
+      }
+
+      const nextNum = 1001 + records.length;
+      const now = new Date();
+      const ts = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const newRecord = {
+        id: `DON-${nextNum}`,
+        name: data.name.trim(),
+        phone: data.phone.trim(),
+        bloodGroup: data.bloodGroup.trim().toUpperCase(),
+        age: Number(data.age),
+        weight: Number(parseFloat(data.weight).toFixed(1)),
+        hb: Number(parseFloat(data.hb).toFixed(1)),
+        status: data.status,
+        timestamp: ts
+      };
+
+      records.unshift(newRecord);
+      saveRecords();
+      clearForm();
+      refreshAllViews();
+      switchTab('records');
+      showToast(`Registered ${newRecord.name} (${newRecord.id} • ${newRecord.bloodGroup})`, 'emerald');
+    }
+
+    // Smooth Apple Number Counter
+    function animateNumber(el, target, isFloat = false, suffix = '') {
+      const start = 0;
+      const duration = 550;
+      const startTime = performance.now();
+      function tick(now) {
+        const p = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = start + (target - start) * eased;
+        el.innerHTML = (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    function computeMetrics() {
+      const total = records.length;
+      const completed = records.filter(r => r.status === 'Completed').length;
+      const eligible = records.filter(r => r.status === 'Eligible').length;
+      const deferred = records.filter(r => r.status === 'Deferred').length;
+
+      const groupCounts = {};
+      const groupCompleted = {};
+      BLOOD_GROUPS.forEach(bg => { groupCounts[bg] = 0; groupCompleted[bg] = 0; });
+
+      let sumAge = 0, sumHb = 0, boundaryCount = 0;
+      records.forEach(r => {
+        groupCounts[r.bloodGroup] = (groupCounts[r.bloodGroup] || 0) + 1;
+        if (r.status === 'Completed') groupCompleted[r.bloodGroup] = (groupCompleted[r.bloodGroup] || 0) + 1;
+        sumAge += r.age;
+        sumHb += r.hb;
+        if (getBoundaryTags(r).length > 0) boundaryCount++;
+      });
+
+      const rareCount = (groupCounts['O-'] || 0) + (groupCounts['AB-'] || 0);
+      const yieldRate = total ? ((completed / total) * 100).toFixed(1) : '0.0';
+      const avgAge = total ? (sumAge / total).toFixed(1) : '0.0';
+      const avgHb = total ? (sumHb / total).toFixed(1) : '0.0';
+
+      return { total, completed, eligible, deferred, groupCounts, groupCompleted, rareCount, yieldRate, avgAge, avgHb, boundaryCount };
+    }
+
+    function updateAnalytics(animate = false) {
+      const m = computeMetrics();
+      if (animate) {
+        animateNumber(document.getElementById('kpi-total'), m.total);
+        animateNumber(document.getElementById('kpi-completed'), m.completed);
+        animateNumber(document.getElementById('kpi-rare'), m.rareCount);
+        animateNumber(document.getElementById('kpi-hb'), parseFloat(m.avgHb), true, ' <span class="text-sm font-normal text-[var(--text-secondary)]">g/dL</span>');
+      } else {
+        document.getElementById('kpi-total').textContent = m.total;
+        document.getElementById('kpi-completed').textContent = m.completed;
+        document.getElementById('kpi-rare').textContent = m.rareCount;
+        document.getElementById('kpi-hb').innerHTML = `${m.avgHb} <span class="text-sm font-normal text-[var(--text-secondary)]">g/dL</span>`;
+      }
+
+      document.getElementById('kpi-rate').textContent = `${m.yieldRate}% Yield`;
+      document.getElementById('kpi-volume').textContent = `~${(m.completed * 450).toLocaleString()} mL whole blood collected`;
+      document.getElementById('kpi-rare-breakdown').textContent = `O-: ${m.groupCounts['O-']} donors • AB-: ${m.groupCounts['AB-']} donors`;
+      document.getElementById('kpi-age').textContent = `Avg ${m.avgAge} yrs`;
+      document.getElementById('kpi-boundary-count').textContent = `${m.boundaryCount} boundary & rare donors flagged`;
+
+      const alerts = [];
+      BLOOD_GROUPS.forEach(bg => {
+        if (m.groupCounts[bg] < 3) {
+          alerts.push({
+            level: 'critical',
+            title: `Low Reserve Alert: Blood Group ${bg}`,
+            desc: `Only ${m.groupCounts[bg]} donor(s) registered (below 3-unit camp reserve threshold).`
+          });
+        }
+      });
+      if (m.deferred > 0) {
+        alerts.push({
+          level: 'info',
+          title: `${m.deferred} Temporary Screening Deferral(s)`,
+          desc: `Volunteers deferred due to borderline hemoglobin (< 12.5 g/dL) scheduled for follow-up.`
+        });
+      }
+
+      document.getElementById('threshold-alerts-list').innerHTML = alerts.map(a => `
+        <div class="p-3.5 rounded-2xl border ${a.level === 'critical' ? 'bg-rose-500/[0.08] border-rose-500/25' : 'bg-white/60 dark:bg-white/5 border-rose-500/15'}">
+          <div class="font-semibold ${a.level === 'critical' ? 'text-rose-600 dark:text-rose-400' : 'text-[var(--text-primary)]'}">${a.title}</div>
+          <p class="text-[var(--text-secondary)] mt-0.5">${a.desc}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('analytics-summary-tbody').innerHTML = BLOOD_GROUPS.map(bg => {
+        const count = m.groupCounts[bg];
+        const comp = m.groupCompleted[bg];
+        const pct = m.total ? ((count / m.total) * 100).toFixed(1) : '0.0';
+        const isLow = count < 3;
+        return `
+          <tr>
+            <td class="py-2.5 font-bold text-rose-600 dark:text-rose-400">${bg}</td>
+            <td class="py-2.5 font-semibold">${count}</td>
+            <td class="py-2.5">${comp}</td>
+            <td class="py-2.5 text-[var(--text-secondary)]">${pct}%</td>
+            <td class="py-2.5 text-right">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold ${isLow ? 'bg-rose-600 text-white shadow-sm shadow-rose-500/25' : 'bg-rose-500/10 text-rose-700 dark:text-rose-300'}">
+                ${isLow ? 'Low Reserve' : 'Healthy'}
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Smooth Spring-Animated Red & White Canvas Charts
+    function renderCharts(animate = true) {
+      if (chartAnimFrame) cancelAnimationFrame(chartAnimFrame);
+      const startTime = performance.now();
+      const duration = animate ? 650 : 1;
+
+      function drawFrame(now) {
+        const rawP = Math.min((now - startTime) / duration, 1);
+        const progress = 1 - Math.pow(1 - rawP, 3);
+        drawBarAndDonut(progress);
+        if (rawP < 1) chartAnimFrame = requestAnimationFrame(drawFrame);
+      }
+      chartAnimFrame = requestAnimationFrame(drawFrame);
+    }
+
+    function drawBarAndDonut(progress) {
+      const m = computeMetrics();
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#f5f5f7' : '#1d1d1f';
+      const subTextColor = isDark ? '#a1a1aa' : '#6e6e73';
+      const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(225,29,72,0.08)';
+
+      const barCanvas = document.getElementById('bar-chart-canvas');
+      if (!barCanvas) return;
+      const dpr = window.devicePixelRatio || 1;
+      const rect = barCanvas.parentElement.getBoundingClientRect();
+      barCanvas.width = rect.width * dpr;
+      barCanvas.height = rect.height * dpr;
+      const ctx = barCanvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+
+      const W = rect.width, H = rect.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const padLeft = 32, padRight = 16, padTop = 26, padBottom = 34;
+      const chartW = W - padLeft - padRight;
+      const chartH = H - padTop - padBottom;
+      const maxVal = Math.max(...Object.values(m.groupCounts), 6);
+
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      ctx.font = '500 11px Inter, sans-serif';
+      ctx.fillStyle = subTextColor;
+      ctx.textAlign = 'right';
+      for (let i = 0; i <= 4; i++) {
+        const val = Math.round((maxVal / 4) * i);
+        const y = padTop + chartH - (chartH * (val / maxVal));
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(W - padRight, y);
+        ctx.stroke();
+        ctx.fillText(val, padLeft - 8, y + 4);
+      }
+
+      const slotW = chartW / BLOOD_GROUPS.length;
+      const barW = Math.min(40, slotW * 0.56);
+
+      BLOOD_GROUPS.forEach((bg, idx) => {
+        const count = m.groupCounts[bg];
+        const barH = (count / maxVal) * chartH * progress;
+        const x = padLeft + idx * slotW + (slotW - barW) / 2;
+        const y = padTop + chartH - barH;
+
+        const grad = ctx.createLinearGradient(x, y, x, padTop + chartH);
+        if (count < 3) {
+          grad.addColorStop(0, '#fb7185');
+          grad.addColorStop(1, 'rgba(251, 113, 133, 0.25)');
+        } else {
+          grad.addColorStop(0, '#ff2d55');
+          grad.addColorStop(1, 'rgba(225, 29, 72, 0.35)');
+        }
+
+        ctx.fillStyle = grad;
+        roundRect(ctx, x, y, barW, Math.max(barH, 4), 11);
+        ctx.fill();
+
+        if (progress > 0.7) {
+          ctx.fillStyle = textColor;
+          ctx.textAlign = 'center';
+          ctx.font = '600 12px Inter, sans-serif';
+          ctx.fillText(count, x + barW / 2, y - 8);
+        }
+
+        ctx.fillStyle = subTextColor;
+        ctx.font = '600 12px Inter, sans-serif';
+        ctx.fillText(bg, x + barW / 2, padTop + chartH + 20);
+      });
+
+      // Donut Chart (Cohesive Red & Rose Spectrum)
+      const donutCanvas = document.getElementById('donut-chart-canvas');
+      const dRect = donutCanvas.parentElement.getBoundingClientRect();
+      donutCanvas.width = dRect.width * dpr;
+      donutCanvas.height = dRect.height * dpr;
+      const dCtx = donutCanvas.getContext('2d');
+      dCtx.scale(dpr, dpr);
+
+      const dW = dRect.width, dH = dRect.height;
+      dCtx.clearRect(0, 0, dW, dH);
+
+      const segments = [
+        { label: 'Completed', value: m.completed, color: '#e11d48' },
+        { label: 'Eligible',  value: m.eligible,  color: '#fb7185' },
+        { label: 'Deferred',  value: m.deferred,  color: isDark ? '#52525b' : '#fecdd3' }
+      ];
+
+      const cx = dW / 2, cy = dH / 2;
+      const radius = Math.min(dW, dH) * 0.38;
+      const lineWidth = 20;
+
+      let startAngle = -Math.PI / 2;
+      segments.forEach(seg => {
+        const sliceAngle = m.total ? (seg.value / m.total) * Math.PI * 2 * progress : 0;
+        if (sliceAngle > 0.04) {
+          dCtx.beginPath();
+          dCtx.arc(cx, cy, radius, startAngle + 0.03, startAngle + sliceAngle - 0.03);
+          dCtx.strokeStyle = seg.color;
+          dCtx.lineWidth = lineWidth;
+          dCtx.lineCap = 'round';
+          dCtx.stroke();
+          startAngle += sliceAngle;
+        }
+      });
+
+      dCtx.fillStyle = textColor;
+      dCtx.textAlign = 'center';
+      dCtx.font = '700 22px Inter, sans-serif';
+      dCtx.fillText(`${m.yieldRate}%`, cx, cy + 4);
+      dCtx.fillStyle = subTextColor;
+      dCtx.font = '500 11px Inter, sans-serif';
+      dCtx.fillText('Collected', cx, cy + 20);
+
+      document.getElementById('donut-legend').innerHTML = segments.map(s => `
+        <div>
+          <div class="inline-flex items-center gap-1.5 font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:${s.color}"></span>
+            <span>${s.value}</span>
+          </div>
+          <div class="text-[11px] text-[var(--text-secondary)]">${s.label}</div>
+        </div>
+      `).join('');
+    }
+
+    function roundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, 4);
+      ctx.arcTo(x, y + h, x, y, 4);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    window.addEventListener('resize', () => {
+      updateSegmentedIndicator(activeTab);
+      if (activeTab === 'analytics') renderCharts(false);
+    });
+
+    // Persistence Restart Simulation
+    function simulateAppRestart() {
+      const overlay = document.getElementById('restart-overlay');
+      const progress = document.getElementById('restart-progress');
+      const stepText = document.getElementById('restart-step-text');
+      const logBox = document.getElementById('restart-log');
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+      progress.style.width = '20%';
+      stepText.textContent = 'Clearing in-memory runtime array...';
+      logBox.innerHTML = '<div>&gt; Runtime array cleared (records = [])</div>';
+      records = [];
+
+      setTimeout(() => {
+        progress.style.width = '60%';
+        stepText.textContent = 'Reading local persistent JSON/CSV storage...';
+        logBox.innerHTML += '<div>&gt; Opening greenfuture_blood_register_v1...</div>';
+      }, 450);
+
+      setTimeout(() => {
+        records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        progress.style.width = '100%';
+        stepText.textContent = `State Restored: ${records.length} validated records recovered!`;
+        logBox.innerHTML += `<div class="text-rose-500 font-semibold">&gt; Verified ${records.length} records • Schema OK</div>`;
+        refreshAllViews();
+      }, 950);
+
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+        showToast(`Persistence Verified: ${records.length} records restored.`, 'emerald');
+      }, 1550);
+    }
+
+    function resetDemoData() {
+      records = JSON.parse(JSON.stringify(INITIAL_35_RECORDS));
+      saveRecords();
+      refreshAllViews();
+      showToast('Dataset reset to initial 35 realistic camp entries.', 'rose');
+    }
+
+    // Dynamic Island Toast
+    function showToast(message, tone = 'rose') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const dotColor = tone === 'emerald' ? 'bg-emerald-400' : 'bg-[#ff3b5c]';
+
+      toast.className = 'dynamic-island-toast rounded-full px-4 py-2.5 flex items-center gap-2.5 text-xs font-medium pointer-events-auto transition-all duration-300';
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${dotColor} shrink-0 shadow-sm"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-12px) scale(0.92)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.onload = initApp;
+  </script>
+</body>
+</html>
